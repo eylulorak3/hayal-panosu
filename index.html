@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F2" />
+  <meta name="description" content="Yeni yıl için hayallerini ve hedeflerini telefonundan kolayca bir vision board'a dönüştür." />
+  <title>2027 Vision Board</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F4D6D6'/%3E%3Cpath d='M32 14l4.6 11.4L48 30l-11.4 4.6L32 46l-4.6-11.4L16 30l11.4-4.6z' fill='%233E3A3F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Üst başlık -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-year">2027</span>
+        <h1 class="brand-title">Vision Board</h1>
+      </div>
+      <span class="save-status" id="saveStatus" aria-live="polite"></span>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menü" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+    </header>
+
+    <!-- Pano alanı -->
+    <main class="stage" id="stage">
+      <div class="board-frame" id="boardFrame">
+        <div class="board" id="board" aria-label="Vision board panosu">
+          <div class="board-empty" id="boardEmpty">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+            <p class="board-empty-title">Hayallerin burada başlıyor</p>
+            <p class="board-empty-text">Aşağıdan bir görsel, fotoğraf ya da hedef ekle.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seçili Unsplash görselinin atfı -->
+      <p class="credit-pill" id="creditPill" hidden>
+        Fotoğraf: <a id="creditName" href="#" target="_blank" rel="noopener"></a>,
+        <a id="creditSource" href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>
+      </p>
+
+      <!-- Seçili öğe araç çubuğu -->
+      <div class="selbar" id="selbar" role="toolbar" aria-label="Seçili öğe" hidden>
+        <button type="button" class="selbar-btn" data-action="edit" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 012.9 0l.1.1a2 2 0 010 2.9L8.5 18.5z"/></svg>
+          <span>Düzenle</span>
+        </button>
+        <button type="button" class="selbar-btn" data-action="front">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M5 15V7a2 2 0 012-2h8"/></svg>
+          <span>Öne al</span>
+        </button>
+        <button type="button" class="selbar-btn" data-action="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="11" height="11" rx="2.5"/><path d="M19 9v8a2 2 0 01-2 2H9"/></svg>
+          <span>Arkaya al</span>
+        </button>
+        <button type="button" class="selbar-btn" data-action="duplicate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 5H7a2 2 0 00-2 2v9"/><path d="M13.5 11v5M11 13.5h5"/></svg>
+          <span>Kopyala</span>
+        </button>
+        <button type="button" class="selbar-btn selbar-danger" data-action="delete">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l.8 11.2a2 2 0 002 1.8h4.4a2 2 0 002-1.8L17 7"/></svg>
+          <span>Sil</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Alt araç çubuğu -->
+    <nav class="toolbar" aria-label="Araçlar">
+      <button class="tool" type="button" data-sheet="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span>Görsel</span>
+      </button>
+      <button class="tool" type="button" id="uploadBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l4.5-4.5 3 3L15 13l4 4"/></svg>
+        <span>Fotoğraf</span>
+      </button>
+      <button class="tool" type="button" id="textBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5h12M12 6.5V18M9.5 18h5"/></svg>
+        <span>Yazı</span>
+      </button>
+      <button class="tool" type="button" data-sheet="background">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.5 4 6 7 6 10a6 6 0 01-12 0c0-3 2.5-6 6-10z"/></svg>
+        <span>Arka plan</span>
+      </button>
+      <button class="tool tool-primary" type="button" id="exportBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>
+        <span>İndir</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Alttan açılan paneller -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+  <section class="sheet sheet-tall" id="sheet-search" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="searchTitle">Görsel bul</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body search-body" id="searchBody">
+      <form class="search-form" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input type="search" id="searchInput" placeholder="Örn. deniz, kahve, yoga…" enterkeyhint="search"
+          autocomplete="off" maxlength="100" aria-label="Görsel ara" />
+      </form>
+      <div class="chips" id="topicChips" aria-label="Konular"></div>
+      <p class="search-status" id="searchStatus" role="status"></p>
+      <div class="results" id="results">
+        <div class="results-col"></div>
+        <div class="results-col"></div>
+      </div>
+      <button class="btn-secondary more-btn" type="button" id="moreBtn" hidden>Daha fazla göster</button>
+      <p class="unsplash-note">
+        Görseller <a id="unsplashHome" href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>
+        üzerinden; fotoğrafçılarına teşekkürler.
+      </p>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-credits" role="dialog" aria-modal="true" aria-labelledby="creditsTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="creditsTitle">Görsel kaynakları</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <p class="credits-intro">Panondaki Unsplash fotoğraflarının sahipleri:</p>
+      <ul class="credits-list" id="creditsList"></ul>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-background" data-light-backdrop role="dialog" aria-modal="true" aria-labelledby="bgTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="bgTitle">Arka plan</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <p class="field-label">Düz renkler</p>
+      <div class="swatches swatches-lg" id="bgColorSw"></div>
+      <p class="field-label">Yumuşak geçişler</p>
+      <div class="swatches swatches-lg" id="bgGradSw"></div>
+      <label class="custom-color">
+        <input type="color" id="bgCustom" value="#F6E9E4" />
+        <span>Kendi rengini seç</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-text" role="dialog" aria-modal="true" aria-labelledby="textTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="textTitle">Yazı ekle</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <label class="visually-hidden" for="textInput">Yazın</label>
+      <textarea id="textInput" class="text-input" rows="3" maxlength="200"
+        placeholder="Hedefini ya da sana ilham veren bir cümleyi yaz…"></textarea>
+      <div class="chips" id="textChips" aria-label="Öneriler"></div>
+
+      <p class="field-label">Yazı tipi</p>
+      <div class="seg" id="fontSeg" role="radiogroup" aria-label="Yazı tipi"></div>
+
+      <p class="field-label">Yazı rengi</p>
+      <div class="swatches" id="textColorSw" role="radiogroup" aria-label="Yazı rengi"></div>
+
+      <p class="field-label">Arka kutu</p>
+      <div class="swatches" id="textBgSw" role="radiogroup" aria-label="Arka kutu"></div>
+
+      <p class="field-label">Hizalama</p>
+      <div class="seg seg-small" id="alignSeg" role="radiogroup" aria-label="Hizalama"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-primary" type="button" id="textSave">Panoya ekle</button>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="menuTitle">Menü</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <button class="list-btn" type="button" id="creditsBtn">Görsel kaynakları</button>
+      <button class="list-btn list-btn-danger" type="button" id="resetBtn">Yeni pano başlat</button>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-export" role="dialog" aria-modal="true" aria-labelledby="exportTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="exportTitle">Panon hazır</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body export-body">
+      <img class="export-preview" id="exportPreview" alt="Vision board önizlemesi" />
+      <p class="export-hint" id="exportHint"></p>
+    </div>
+    <div class="sheet-foot export-actions">
+      <button class="btn-primary" type="button" id="shareBtn">Kaydet ya da paylaş</button>
+      <a class="btn-secondary btn-link" id="downloadLink" href="#" download="vision-board-2027.png">Dosya olarak indir</a>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-body confirm-body">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" type="button" data-confirm="no">Vazgeç</button>
+        <button class="btn-primary btn-danger" type="button" data-confirm="yes">Evet</button>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="fileInput" class="visually-hidden" accept="image/*" multiple tabindex="-1" aria-hidden="true" />
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
